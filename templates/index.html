@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Reservation and Front Desk System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="landing-page">
+
+    <main class="landing-content">
+
+        <p class="welcome-label">WELCOME TO</p>
+
+        <h1>Hotel Reservation and Front Desk System</h1>
+
+        <p class="landing-description">
+            A centralized system for managing hotel reservations,
+            guest information, room availability, and front desk operations.
+            Please log in to access the system.
+        </p>
+
+        <a href="{{ url_for('login') }}" class="login-button">
+            Login
+        </a>
+
+    </main>
+
+    <footer class="landing-footer">
+        &copy; 2026 Hotel Reservation. All rights reserved.
+    </footer>
+
+</body>
+</html>

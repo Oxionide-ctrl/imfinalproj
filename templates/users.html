@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ 'Edit user' if edit else 'Add user' }}</h1>
+
+<form method="post" class="row g-2 desk-card">
+  <div class="col-md"><input class="form-control" name="username" placeholder="Username" maxlength="50" value="{{ edit.username if edit }}" required></div>
+  <div class="col-md"><input class="form-control" name="full_name" placeholder="Full name" maxlength="120" value="{{ edit.full_name if edit }}" required></div>
+  <div class="col-md"><input class="form-control" type="password" name="password" placeholder="{{ 'New password (optional)' if edit else 'Password' }}" {{ 'required' if not edit }}></div>
+
+  <div class="col-md">
+    <select class="form-select" name="role">
+      <option value="staff">staff</option>
+      <option value="admin" {{ 'selected' if edit and edit.role == 'admin' }}>admin</option>
+    </select>
+  </div>
+  <div class="col-md-auto"><button class="btn btn-hotel">Save</button></div>
+</form>
+
+<div class="table-responsive desk-card">
+<table class="table table-striped" id="usersTable">
+  <thead><tr><th>Username</th><th>Full name</th><th>Role</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.username }}</td><td>{{ u.full_name }}</td><td>{{ u.role }}</td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-secondary" href="{{ url_for('users', user_id=u.id) }}">Edit</a>
+        <form class="d-inline" method="post" action="{{ url_for('delete_user', user_id=u.id) }}" onsubmit="return confirm('Delete this user?')">
+          <button class="btn btn-sm btn-danger">Delete</button>
+          
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
