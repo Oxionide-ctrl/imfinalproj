@@ -1,7 +1,96 @@
 {% extends "base.html" %}
+
 {% block content %}
-<div class="desk-card">
-  <h1>Dashboard</h1>
-  <p>Welcome, {{ session.name }}.</p>
+
+<div class="dashboard-header mb-4">
+    <h1>Hotel Dashboard</h1>
+    <p>Welcome, {{ session.name }}. Here's your hotel overview.</p>
 </div>
+
+<!-- KPI CARDS -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Total Reservations</h6>
+                <h2>{{ total_reservations|default(0) }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Currently Checked-in</h6>
+                <h2>{{ checked_in|default(0) }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Available Rooms</h6>
+                <h2>{{ available_rooms|default(0) }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Payment Collection</h6>
+                <h2>₱{{ total_collected|default(0) }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- CHARTS -->
+<div class="row g-4">
+
+    <div class="col-md-6">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Reservations by Booking Status</h5>
+                <canvas id="reservationChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Occupancy by Room Type</h5>
+                <canvas id="occupancyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Payment Collection Over Time</h5>
+                <canvas id="paymentChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Room Availability</h5>
+                <canvas id="availabilityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    window.dashboardData = {{ chart_data | tojson }};
+</script>
+
 {% endblock %}

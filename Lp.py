@@ -62,7 +62,133 @@ def logout():
 @app.route("/dashboard")
 @login_required
 def dashboard():
-    return render_template("dashboard.html")
+
+    # 1. TOTAL RESERVATIONS
+    total_reservations = run_sql(
+        "SELECT COUNT(*) AS total FROM reservations"
+    )[0]["total"]
+
+    # 2. CURRENTLY CHECKED-IN RESERVATIONS
+    checked_in = run_sql("""
+        SELECT COUNT(*) AS total
+        FROM reservations
+        WHERE booking_status = 'Checked-in'
+        AND check_in <= CURDATE()
+        AND check_out > CURDATE()
+    """)[0]["total"]
+
+    # 3. AVAILABLE ROOMS
+    available_rooms = run_sql("""
+        SELECT COUNT(*) AS total
+        FROM rooms
+        WHERE room_status = 'Available'
+    """)[0]["total"]
+
+    # 4. TOTAL PAYMENT COLLECTION
+    collected = run_sql("""
+        SELECT COALESCE(SUM(amount), 0) AS total
+        FROM payments
+        WHERE payment_status IN ('Paid', 'Partial')
+    """)[0]["total"]
+
+    # 5. RESERVATIONS BY BOOKING STATUS
+    reservation_rows = run_sql("""
+        SELECT booking_status, COUNT(*) AS total
+        FROM reservations
+        GROUP BY booking_status
+    """)
+
+    reservation_statuses = [
+        "Reserved", "Checked-in", "Checked-out", "Cancelled"
+    ]
+
+    reservation_counts = {
+        row["booking_status"]: row["total"]
+        for row in reservation_rows
+    }
+
+    # 6. OCCUPANCY BY ROOM TYPE
+    occupancy_rows = run_sql("""
+        SELECT
+            rt.type_name,
+            COUNT(DISTINCT CASE
+                WHEN r.booking_status = 'Checked-in'
+                AND r.check_in <= CURDATE()
+                AND r.check_out > CURDATE()
+                THEN rm.room_id
+            END) AS occupied
+        FROM room_types rt
+        LEFT JOIN rooms rm ON rt.type_id = rm.type_id
+        LEFT JOIN reservations r ON rm.room_id = r.room_id
+        GROUP BY rt.type_id, rt.type_name
+        ORDER BY rt.type_id
+    """)
+
+    # 7. PAYMENT COLLECTION OVER TIME
+    payment_rows = run_sql("""
+        SELECT
+            payment_date,
+            SUM(amount) AS total
+        FROM payments
+        WHERE payment_status IN ('Paid', 'Partial')
+        GROUP BY payment_date
+        ORDER BY payment_date
+    """)
+
+    # 8. ROOM AVAILABILITY
+    availability_rows = run_sql("""
+        SELECT room_status, COUNT(*) AS total
+        FROM rooms
+        GROUP BY room_status
+    """)
+
+    availability_statuses = [
+        "Available", "Maintenance", "Inactive"
+    ]
+
+    availability_counts = {
+        row["room_status"]: row["total"]
+        for row in availability_rows
+    }
+
+    # CHART DATA
+    chart_data = {
+        "reservation_labels": reservation_statuses,
+        "reservation_values": [
+            reservation_counts.get(status, 0)
+            for status in reservation_statuses
+        ],
+
+        "occupancy_labels": [
+            row["type_name"] for row in occupancy_rows
+        ],
+        "occupancy_values": [
+            row["occupied"] for row in occupancy_rows
+        ],
+
+        "payment_labels": [
+            str(row["payment_date"])
+            for row in payment_rows
+        ],
+        "payment_values": [
+            float(row["total"]) for row in payment_rows
+        ],
+
+        "availability_labels": availability_statuses,
+        "availability_values": [
+            availability_counts.get(status, 0)
+            for status in availability_statuses
+        ]
+    }
+
+    return render_template(
+        "dashboard.html",
+        total_reservations=total_reservations,
+        checked_in=checked_in,
+        available_rooms=available_rooms,
+        total_collected=float(collected),
+        chart_data=chart_data
+    )
 
 @app.route("/users", methods=["GET", "POST"])
 @app.route("/users/<int:user_id>", methods=["GET", "POST"])

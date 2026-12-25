@@ -1,0 +1,49 @@
+
+/* DASHBOARD HEADER */
+.dashboard-header h1 {
+    color: #5c4033;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.dashboard-header p {
+    color: #806b5d;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-card {
+    background-color: #fffaf2;
+    border: 1px solid #e8d8bd;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    height: 100%;
+}
+
+.dashboard-card .card-body {
+    padding: 22px;
+}
+
+.dashboard-card h6 {
+    color: #806b5d;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h2 {
+    color: #5c4033;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.dashboard-card h5 {
+    color: #5c4033;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* CHART CONTAINERS */
+.dashboard-card canvas {
+    width: 100% !important;
+    max-height: 300px;
+}
