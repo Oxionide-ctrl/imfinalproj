@@ -1,7 +1,5 @@
-// Get dashboard data from Flask
 const data = window.dashboardData || {};
 
-// 1. RESERVATIONS BY BOOKING STATUS
 new Chart(document.getElementById("reservationChart"), {
     type: "pie",
     data: {
@@ -27,7 +25,6 @@ new Chart(document.getElementById("reservationChart"), {
     }
 });
 
-// 2. OCCUPANCY BY ROOM TYPE
 new Chart(document.getElementById("occupancyChart"), {
     type: "bar",
     data: {
@@ -58,7 +55,6 @@ new Chart(document.getElementById("occupancyChart"), {
     }
 });
 
-// 3. PAYMENT COLLECTION OVER TIME
 new Chart(document.getElementById("paymentChart"), {
     type: "line",
     data: {
@@ -83,7 +79,6 @@ new Chart(document.getElementById("paymentChart"), {
     }
 });
 
-// 4. ROOM AVAILABILITY
 new Chart(document.getElementById("availabilityChart"), {
     type: "doughnut",
     data: {

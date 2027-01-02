@@ -63,12 +63,10 @@ def logout():
 @login_required
 def dashboard():
 
-    # 1. TOTAL RESERVATIONS
     total_reservations = run_sql(
         "SELECT COUNT(*) AS total FROM reservations"
     )[0]["total"]
 
-    # 2. CURRENTLY CHECKED-IN RESERVATIONS
     checked_in = run_sql("""
         SELECT COUNT(*) AS total
         FROM reservations
@@ -77,21 +75,18 @@ def dashboard():
         AND check_out > CURDATE()
     """)[0]["total"]
 
-    # 3. AVAILABLE ROOMS
     available_rooms = run_sql("""
         SELECT COUNT(*) AS total
         FROM rooms
         WHERE room_status = 'Available'
     """)[0]["total"]
 
-    # 4. TOTAL PAYMENT COLLECTION
     collected = run_sql("""
         SELECT COALESCE(SUM(amount), 0) AS total
         FROM payments
         WHERE payment_status IN ('Paid', 'Partial')
     """)[0]["total"]
 
-    # 5. RESERVATIONS BY BOOKING STATUS
     reservation_rows = run_sql("""
         SELECT booking_status, COUNT(*) AS total
         FROM reservations
@@ -107,7 +102,6 @@ def dashboard():
         for row in reservation_rows
     }
 
-    # 6. OCCUPANCY BY ROOM TYPE
     occupancy_rows = run_sql("""
         SELECT
             rt.type_name,
@@ -124,7 +118,6 @@ def dashboard():
         ORDER BY rt.type_id
     """)
 
-    # 7. PAYMENT COLLECTION OVER TIME
     payment_rows = run_sql("""
         SELECT
             payment_date,
@@ -135,7 +128,6 @@ def dashboard():
         ORDER BY payment_date
     """)
 
-    # 8. ROOM AVAILABILITY
     availability_rows = run_sql("""
         SELECT room_status, COUNT(*) AS total
         FROM rooms
@@ -151,7 +143,6 @@ def dashboard():
         for row in availability_rows
     }
 
-    # CHART DATA
     chart_data = {
         "reservation_labels": reservation_statuses,
         "reservation_values": [

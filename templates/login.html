@@ -7,6 +7,26 @@
 
         <h1 class="h3 mb-3">Log in</h1>
 
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+
+                    <div class="login-alert {{ category }}">
+                        {% if category == "danger" %}
+                            <strong>⚠ Login Failed</strong>
+                        {% elif category == "success" %}
+                            <strong>✓ Success</strong>
+                        {% else %}
+                            <strong>Notice</strong>
+                        {% endif %}
+
+                        <div>{{ message }}</div>
+                    </div>
+
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
         <label class="form-label" for="username">Username</label>
         <input class="form-control mb-3"
                id="username"
@@ -28,4 +48,5 @@
 
     </form>
 </div>
+
 {% endblock %}

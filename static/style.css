@@ -212,8 +212,6 @@ body:has(.login-background) {
     pointer-events: none;
 }
 
-/* SYSTEM ALERT MESSAGES */
-
 .system-alert {
     display: block !important;
     padding: 18px 22px !important;
@@ -234,21 +232,18 @@ body:has(.login-background) {
     font-size: 14px;
 }
 
-/* ERROR ALERT */
 .system-alert.danger {
     background: #f8d7da !important;
     color: #842029 !important;
     border-color: #f1aeb5 !important;
 }
 
-/* SUCCESS ALERT */
 .system-alert.success {
     background: #d1e7dd !important;
     color: #0f5132 !important;
     border-color: #a3cfbb !important;
 }
 
-/* OTHER ALERTS */
 .system-alert.info {
     background: #cfe2ff !important;
     color: #084298 !important;
