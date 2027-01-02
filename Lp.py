@@ -239,5 +239,10 @@ def delete_user(user_id):
         flash("User deleted.", "success")
     return redirect(url_for("users"))
 
+@app.route("/users/toggle/<int:user_id>", methods=["POST"])
+@admin_required
+def crud():
+    
+    return 
 if __name__ == "__main__":
     app.run(debug=True)
